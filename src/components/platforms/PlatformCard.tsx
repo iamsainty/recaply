@@ -1,7 +1,9 @@
-
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties, type SyntheticEvent } from "react";
 import type { Platform } from "@/types/platform";
 import PlatformIcon from "./PlatformIcon";
+import { useRouter } from "next/navigation";
+import { usePlatformRecap } from "@/hooks/platforms/usePlatformRecap";
+import { storeGithubRecap } from "@/utils/storage/recap";
 
 interface PlatformCardProps {
   platform: Platform;
@@ -29,8 +31,30 @@ const platformThemes = {
 };
 
 export default function PlatformCard({ platform }: PlatformCardProps) {
-  const theme =
-    platformThemes[platform.id as keyof typeof platformThemes];
+  const router = useRouter();
+
+  const [username, setUsername] = useState("");
+
+  const { loading, error, generateRecap } = usePlatformRecap();
+
+  const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (platform.id !== "github") return;
+
+    const success = await generateRecap(username);
+
+    if (success) {
+      const recap = await generateRecap(username);
+
+      if (recap) {
+        storeGithubRecap(recap);
+
+        router.push(`/github/recap-${recap.data.recapId}`);
+      }
+    }
+  };
+  const theme = platformThemes[platform.id as keyof typeof platformThemes];
 
   const available = platform.status === "available";
 
@@ -72,10 +96,7 @@ export default function PlatformCard({ platform }: PlatformCardProps) {
         </div>
 
         {/* Username form */}
-        <form
-          className="platform-card-form"
-          onSubmit={(event) => event.preventDefault()}
-        >
+        <form className="platform-card-form" onSubmit={handleSubmit}>
           <div className="platform-input-wrapper">
             <span className="platform-input-prefix">@</span>
 
@@ -84,16 +105,29 @@ export default function PlatformCard({ platform }: PlatformCardProps) {
               aria-label={`${platform.name} username`}
               placeholder={`${platform.name} username`}
               autoComplete="off"
-              disabled={!available}
+              value={username}
+              onChange={(event) => setUsername(event.target.value)}
+              disabled={!available || loading}
             />
           </div>
 
-          <button type="button" disabled={!available}>
-            <span>{available ? "Let's go" : "Coming Soon"}</span>
-            {available && <span className="platform-button-arrow">↗</span>}
+          <button type="submit" disabled={!available || loading}>
+            <span>
+              {loading ? "Generating..." : available ? "Let's go" : "Soon"}
+            </span>
+
+            {available && !loading && (
+              <span className="platform-button-arrow">↗</span>
+            )}
           </button>
         </form>
       </div>
+
+      {error && (
+        <p className="platform-card-error" role="alert">
+          {error}
+        </p>
+      )}
 
       {/* Bottom decorative line */}
       <div className="platform-card-bottom-line" aria-hidden="true" />

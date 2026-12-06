@@ -723,6 +723,20 @@ export default function HeroSection() {
           opacity: 0.5;
         }
 
+        .platform-card-error {
+          margin-top: 8px;
+          color: #c34e54;
+          font-size: 12px;
+          font-family: sans-serif;
+          line-height: 1.4;
+          font-family: var(--font-display), cursive;
+        }
+
+        .platform-card-form button:disabled {
+          opacity: 0.65;
+          cursor: not-allowed;
+        }
+
         /* Animation */
 
         @keyframes cardEnter {

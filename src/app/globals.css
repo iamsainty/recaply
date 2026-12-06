@@ -76,7 +76,7 @@ h2,
 h3,
 span,
 input,
-.market-heading p {
+p {
   font-family: var(--font-display), cursive;
   font-weight: 400;
 }
