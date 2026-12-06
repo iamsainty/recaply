@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+
 import { getDetails } from "@/modules/platforms/github/github.manager";
+import { saveRecap } from "@/services/recap.service";
 
 type RouteContext = {
   params: Promise<{
@@ -26,6 +28,7 @@ export async function GET(
     }
 
     const yearParam = request.nextUrl.searchParams.get("year");
+
     const year = yearParam
       ? Number(yearParam)
       : new Date().getFullYear();
@@ -45,12 +48,26 @@ export async function GET(
       );
     }
 
-    const data = await getDetails(username.trim(), year);
+    const normalizedUsername = username.trim();
+
+    // Generate GitHub statistics
+    const data = await getDetails(normalizedUsername, year);
+
+    // Save the generated recap
+    const savedRecap = await saveRecap({
+      platform: "github",
+      username: normalizedUsername,
+      year,
+      data,
+    });
 
     return NextResponse.json({
       success: true,
       message: "GitHub recap generated successfully",
-      data,
+      data: {
+        recapId: savedRecap.recapId,
+        ...data,
+      },
     });
   } catch (error) {
     const message =

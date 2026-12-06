@@ -42,16 +42,12 @@ export default function PlatformCard({ platform }: PlatformCardProps) {
 
     if (platform.id !== "github") return;
 
-    const success = await generateRecap(username);
+    const recap = await generateRecap(username);
 
-    if (success) {
-      const recap = await generateRecap(username);
+    if (recap) {
+      storeGithubRecap(recap);
 
-      if (recap) {
-        storeGithubRecap(recap);
-
-        router.push(`/github/recap-${recap.data.recapId}`);
-      }
+      router.push(`/github/recap-${recap.data.recapId}`);
     }
   };
   const theme = platformThemes[platform.id as keyof typeof platformThemes];
