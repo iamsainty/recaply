@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const GTM_ID = "GTM-NNFX4D9F";
+const GA_TAG_ID = "GTM-W7T2Q9TR";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -41,12 +42,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           strategy="afterInteractive"
           src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
         />
+
+        <Script
+          id="google-tag-manager"
+          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtm.js?id=${GA_TAG_ID}`}
+        />
       </head>
 
       <body className="min-h-full flex flex-col">
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
+
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GA_TAG_ID}`}
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
