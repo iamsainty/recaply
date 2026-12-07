@@ -34,6 +34,8 @@ export default function GithubSharePanel({ recapId }: Props) {
   const shareText =
     "Here's my GitHub year in review! Take a look at my coding journey with Recaply.";
 
+  const getShareMessage = () => `${shareText}\n\n${recapUrl}`;
+
   function delay(ms: number) {
     return new Promise((resolve) => window.setTimeout(resolve, ms));
   }
@@ -107,12 +109,14 @@ export default function GithubSharePanel({ recapId }: Props) {
   }
 
   async function copyLink() {
+    const message = getShareMessage();
+
     try {
-      await navigator.clipboard.writeText(recapUrl);
+      await navigator.clipboard.writeText(message);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.prompt("Copy your recap link:", recapUrl);
+      window.prompt("Copy your recap message:", message);
     }
   }
 
@@ -230,6 +234,23 @@ export default function GithubSharePanel({ recapId }: Props) {
     }
   }
 
+  async function shareOnLinkedIn() {
+    try {
+      openShare(
+        `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+          recapUrl
+        )}`
+      );
+
+    } catch {
+      openShare(
+        `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+          recapUrl
+        )}`
+      );
+    }
+  }
+
   return (
     <section className="github-share-panel">
       <h2>A year worth sharing.</h2>
@@ -310,13 +331,7 @@ export default function GithubSharePanel({ recapId }: Props) {
           <button
             type="button"
             className="social-button social-linkedin"
-            onClick={() =>
-              openShare(
-                `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
-                  recapUrl
-                )}`
-              )
-            }
+            onClick={shareOnLinkedIn}
             aria-label="Share on LinkedIn"
             title="Share on LinkedIn"
           >
@@ -326,13 +341,15 @@ export default function GithubSharePanel({ recapId }: Props) {
           <button
             type="button"
             className="social-button social-whatsapp"
-            onClick={() =>
-              openShare(
-                `https://wa.me/?text=${encodeURIComponent(
-                  `${shareText} ${recapUrl}`
-                )}`
-              )
-            }
+            onClick={() => {
+              const message = getShareMessage();
+
+              const params = new URLSearchParams({
+                text: message,
+              });
+
+              openShare(`https://api.whatsapp.com/send?${params.toString()}`);
+            }}
             aria-label="Share on WhatsApp"
             title="Share on WhatsApp"
           >
