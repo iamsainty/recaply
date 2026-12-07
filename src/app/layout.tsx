@@ -17,9 +17,43 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Recaply — Your Year, Replayed",
+  metadataBase: new URL("https://recap-ly.vercel.app"),
+
+  title: {
+    default: "Recaply — Your Year, Replayed",
+    template: "%s | Recaply",
+  },
+
   description:
-    "Your digital year, wrapped up. Discover your yearly stats, achievements, streaks and highlights across your favourite platforms.",
+    "Your digital year, replayed. Discover your yearly stats, achievements, streaks and highlights across GitHub, LeetCode and more.",
+
+  applicationName: "Recaply",
+
+  keywords: [
+    "Recaply",
+    "year in review",
+    "yearly recap",
+    "GitHub recap",
+    "LeetCode recap",
+    "developer statistics",
+    "coding achievements",
+    "coding journey",
+  ],
+
+  authors: [{ name: "Recaply" }],
+  creator: "Recaply",
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 
   verification: {
     google: "GhtSs3z27IAUGukWh38CcKxeUUO_o_y9OCRaozedRUg",
