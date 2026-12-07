@@ -76,6 +76,7 @@ h2,
 h3,
 span,
 input,
+strong,
 p {
   font-family: var(--font-display), cursive;
   font-weight: 400;
