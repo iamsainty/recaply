@@ -14,12 +14,14 @@ import BuilderCard from "./cards/BuilderCard";
 import LanguagesCard from "./cards/LanguagesCard";
 import FinaleCard from "./cards/FinaleCard";
 import GithubExportCards from "./GithubExportCards";
+import GithubGetYoursPanel from "./GithubGetYoursPanel";
 
 interface Props {
   recap: GithubRecapResponse;
+  isPublicView?: boolean;
 }
 
-export default function GithubRecap({ recap }: Props) {
+export default function GithubRecap({ recap, isPublicView = false }: Props) {
   const { data } = recap;
 
   const cards = useMemo(
@@ -112,9 +114,17 @@ export default function GithubRecap({ recap }: Props) {
 
       <div className="recap-content">
         <header className="recap-header">
-          <h1>Your year in commits</h1>
+          <h1>
+            {isPublicView
+              ? `${data.profile.username}'s year in commits`
+              : "Your year in commits"}
+          </h1>
 
-          <p>Five moments from everything you built.</p>
+          <p>
+            {isPublicView
+              ? "A year of building, creating and contributing."
+              : "Five moments from everything you built."}
+          </p>
         </header>
 
         <section className="recap-layout">
@@ -132,7 +142,11 @@ export default function GithubRecap({ recap }: Props) {
           </div>
 
           <div className="recap-share-column">
-            <GithubSharePanel recapId={data.recapId} />
+            {isPublicView ? (
+              <GithubGetYoursPanel />
+            ) : (
+              <GithubSharePanel recapId={data.recapId} />
+            )}
           </div>
         </section>
 

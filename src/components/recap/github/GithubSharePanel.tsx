@@ -28,7 +28,7 @@ export default function GithubSharePanel({ recapId }: Props) {
 
   const recapUrl =
     typeof window !== "undefined"
-      ? `${window.location.origin}/github/recap-${recapId}`
+      ? `${window.location.origin}/github/recap-${recapId}/view`
       : "";
 
   const shareText =

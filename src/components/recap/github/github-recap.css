@@ -1654,3 +1654,226 @@
     overflow: hidden;
   }
   
+
+.github-get-yours-panel {
+    position: relative;
+    width: 100%;
+    min-height: 550px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 12px 30px;
+    overflow: visible;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    text-align: center;
+  }
+  
+  .gy-speech-bubble {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 24px 18px;
+    border: 2px solid #e7b6a7;
+    border-radius: 22px;
+    background: #fffdf7;
+    color: #354d67;
+    line-height: 1.4;
+    transform: rotate(-3deg);
+    box-shadow: 0 5px 0 rgba(197, 145, 126, 0.16);
+  }
+  
+  .gy-speech-small {
+    margin-bottom: 5px;
+    color: #df5559;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  
+  .gy-speech-bubble strong {
+    font-size: 17px;
+    font-weight: 800;
+  }
+  
+  .gy-bubble-tail {
+    position: absolute;
+    bottom: -11px;
+    left: 48%;
+    width: 19px;
+    height: 19px;
+    background: #fffdf7;
+    border-right: 2px solid #e7b6a7;
+    border-bottom: 2px solid #e7b6a7;
+    transform: rotate(45deg);
+  }
+  
+  .gy-santa-wrap {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 365px);
+    margin-top: -2px;
+    animation: gy-santa-float 4s ease-in-out infinite;
+  }
+  
+  .gy-santa {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  
+  .gy-cta {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -4px;
+  }
+  
+  .gy-cta-caption {
+    margin: 0 0 13px;
+    color: #526d83;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  .gy-cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-width: 225px;
+    min-height: 50px;
+    padding: 0 23px;
+    border-radius: 15px;
+    background: #e84954;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 5px 0 #b82e40, 0 9px 20px rgba(184, 46, 64, 0.17);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  
+  .gy-cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #b82e40, 0 13px 23px rgba(184, 46, 64, 0.2);
+  }
+  
+  .gy-cta-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #b82e40;
+  }
+  
+  .gy-cta-button svg {
+    font-size: 13px;
+    transition: transform 180ms ease;
+  }
+  
+  .gy-cta-button:hover svg {
+    transform: translateX(4px);
+  }
+  
+  .gy-cta-footnote {
+    margin-top: 14px;
+    color: #7891a4;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  
+  .gy-decoration {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+  
+  .gy-star {
+    color: #e8b65f;
+    animation: gy-twinkle 2.5s ease-in-out infinite;
+  }
+  
+  .gy-star-one {
+    top: 17%;
+    left: 9%;
+    font-size: 32px;
+  }
+  
+  .gy-star-two {
+    top: 36%;
+    right: 7%;
+    font-size: 25px;
+    animation-delay: 1s;
+  }
+  
+  .gy-snow {
+    color: #91c6df;
+    opacity: 0.8;
+  }
+  
+  .gy-snow-one {
+    top: 43%;
+    left: 5%;
+    font-size: 24px;
+  }
+  
+  .gy-snow-two {
+    top: 12%;
+    right: 12%;
+    font-size: 19px;
+  }
+  
+  @keyframes gy-santa-float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+  
+  @keyframes gy-twinkle {
+    0%, 100% {
+      opacity: 0.45;
+      transform: scale(0.85) rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.15) rotate(15deg);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .github-get-yours-panel {
+      min-height: 510px;
+      padding: 20px 8px 28px;
+    }
+  
+    .gy-santa-wrap {
+      width: min(100%, 330px);
+    }
+  
+    .gy-speech-bubble strong {
+      font-size: 15px;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .gy-santa-wrap,
+    .gy-star {
+      animation: none;
+    }
+  
+    .gy-cta-button {
+      transition: none;
+    }
+  }
+  
