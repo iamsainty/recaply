@@ -14,24 +14,51 @@ interface Props {
 export default function GithubRecapPageClient({ recapId }: Props) {
   const [recap, setRecap] = useState<GithubRecapResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const normalizedRecapId = recapId.replace(/^recap-/, "");
-    const storedRecap = getGithubRecap(normalizedRecapId);
+    let isMounted = true;
 
-    setRecap(storedRecap);
-    setLoading(false);
+    async function loadRecap() {
+      try {
+        setLoading(true);
+        setError(null);
+
+        const normalizedRecapId = recapId.replace(/^recap-/, "");
+        const fetchedRecap = await getGithubRecap(normalizedRecapId);
+
+        if (isMounted) {
+          setRecap(fetchedRecap);
+        }
+      } catch (error) {
+        if (isMounted) {
+          setError(
+            error instanceof Error ? error.message : "Unable to load recap."
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadRecap();
+
+    return () => {
+      isMounted = false;
+    };
   }, [recapId]);
 
   if (loading) {
     return <div className="recap-loading">Loading your recap...</div>;
   }
 
-  if (!recap) {
+  if (error || !recap) {
     return (
       <div className="recap-loading">
         <h2>Recap not found</h2>
-        <p>We couldn&apos;t find this recap in your current session.</p>
+        <p>{error || "We couldn't find this recap."}</p>
       </div>
     );
   }

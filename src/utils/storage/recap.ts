@@ -1,25 +1,45 @@
+
 import type { GithubRecapResponse } from "@/types/github";
 
-export function storeGithubRecap(
+const STORAGE_PREFIX = "recap:";
+
+export async function storeGithubRecap(
   recap: GithubRecapResponse
-): void {
+): Promise<void> {
   sessionStorage.setItem(
-    `recap:${recap.data.recapId}`,
+    `${STORAGE_PREFIX}${recap.data.recapId}`,
     JSON.stringify(recap)
   );
 }
 
-export function getGithubRecap(
+export async function getGithubRecap(
   recapId: string
-): GithubRecapResponse | null {
-  const storedRecap = sessionStorage.getItem(`recap:${recapId}`);
+): Promise<GithubRecapResponse> {
+  const storageKey = `${STORAGE_PREFIX}${recapId}`;
 
-  if (!storedRecap) return null;
+  // 1. Check session storage first.
+  const storedRecap = sessionStorage.getItem(storageKey);
 
-  try {
-    return JSON.parse(storedRecap) as GithubRecapResponse;
-  } catch {
-    sessionStorage.removeItem(`recap:${recapId}`);
-    return null;
+  if (storedRecap) {
+    try {
+      return JSON.parse(storedRecap) as GithubRecapResponse;
+    } catch {
+      sessionStorage.removeItem(storageKey);
+    }
   }
+
+  // 2. Fetch recap from API if not available in session storage.
+  const response = await fetch(`/api/recaps/${encodeURIComponent(recapId)}`);
+
+  const result: GithubRecapResponse = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Unable to fetch recap.");
+  }
+
+  // 3. Store the fetched recap in session storage.
+  await storeGithubRecap(result);
+
+  // 4. Return the recap.
+  return result;
 }
