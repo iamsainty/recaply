@@ -243,7 +243,7 @@
 .recap-header h1 {
   margin: 12px 0 7px;
   color: #29465d;
-  font-size: clamp(36px, 4.3vw, 52px);
+  font-size: clamp(32px, 4vw, 44px);
   font-weight: 400;
   line-height: 1.2;
 }
@@ -612,6 +612,12 @@
     gap: 20px;
 }
 
+@media (max-width: 700px) {
+    .activity-card {
+        gap: 10px;
+    }
+}
+
 .activity-hero-stat {
   display: flex;
   flex-shrink: 0;
@@ -657,7 +663,7 @@
 .activity-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  gap: 4px;
 }
 
 .activity-metric {
@@ -665,7 +671,7 @@
   min-width: 0;
   flex-direction: column;
   gap: 4px;
-  padding: 8px 8px 7px;
+  padding: 4px;
   border: 1px solid #e7f0f4;
   border-radius: 10px;
   background: #fff;
@@ -739,6 +745,12 @@
     gap: 20px;
 }
 
+@media (max-width: 700px) {
+    .builder-card {
+        gap: 10px;
+    }
+}
+
 .builder-total {
   position: relative;
   display: flex;
@@ -781,15 +793,27 @@
 }
 
 .builder-mini-stats > div {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 8px;
-  border: 1px solid #e8f0f3;
-  border-radius: 10px;
-  background: #fff;
-}
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 8px;
+    border: 1px solid #e8f0f3;
+    border-radius: 10px;
+    background: #fff;
+  }
+  
+  @media (max-width: 700px) {
+    .builder-mini-stats > div {
+      flex-direction: column;
+      padding: 4px;
+    }
+    .builder-mini-stats {
+        gap: 12px;
+
+    }
+
+  }
 
 .builder-mini-stats svg {
   color: #78a9c3;
@@ -1139,7 +1163,7 @@
   align-items: center;
   justify-content: center;
   gap: 18px;
-  margin-top: 15px;
+  margin-top: 36px;
 }
 
 .stack-arrow {
@@ -1492,6 +1516,7 @@
 @media (max-width: 700px) {
   .recap-content {
     width: min(100% - 28px, 520px);
+    max-width: 80%;
     padding-top: 30px;
   }
 
@@ -1500,7 +1525,7 @@
   }
 
   .recap-header h1 {
-    font-size: clamp(32px, 8vw, 43px);
+    font-size: clamp(28px, 6vw, 36px);
   }
 
   .recap-layout {
@@ -1510,6 +1535,7 @@
 
   .recap-cards-column {
     width: 100%;
+    max-height: 100%;
   }
 
   .github-card-stack {
@@ -1518,7 +1544,6 @@
   }
   .recap-share-column {
     display: flex;
-    max-width: 80%;
     justify-content: center;
     margin: 0 auto;
     padding: 0;
@@ -1554,7 +1579,7 @@
   }
 
   .recap-header h1 {
-    font-size: 32px;
+    font-size: 28px;
   }
 
   .recap-eyebrow {
