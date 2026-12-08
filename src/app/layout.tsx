@@ -107,6 +107,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           strategy="afterInteractive"
           src={`https://www.googletagmanager.com/gtm.js?id=${GA_TAG_ID}`}
         />
+
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-W7T2Q9TR"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+          window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+              `}
+        </Script>
       </head>
 
       <body className="min-h-full flex flex-col">
