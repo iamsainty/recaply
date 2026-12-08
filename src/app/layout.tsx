@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import CreatorCredit from "@/components/CreatorCredit";
 
 const GTM_ID = "GTM-NNFX4D9F";
 const GA_TAG_ID = "GTM-W7T2Q9TR";
@@ -144,6 +145,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </noscript>
 
         {children}
+
+        <CreatorCredit />
       </body>
     </html>
   );
