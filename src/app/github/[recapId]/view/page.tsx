@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 
 import { findRecapById } from "@/repositories/recap.repository";
 import { getGithubRecapMetadata } from "@/utils/seo/github";
@@ -19,6 +20,8 @@ function normalizeRecapId(recapId: string): string {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  await connection();
+
   const { recapId } = await params;
   const normalizedRecapId = normalizeRecapId(recapId);
 
@@ -57,6 +60,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function GithubRecapViewPage({ params }: Props) {
+  await connection();
+
   const { recapId } = await params;
   const normalizedRecapId = normalizeRecapId(recapId);
 

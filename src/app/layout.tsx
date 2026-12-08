@@ -43,6 +43,31 @@ export const metadata: Metadata = {
   authors: [{ name: "Recaply" }],
   creator: "Recaply",
 
+  openGraph: {
+    type: "website",
+    siteName: "Recaply",
+    title: "Recaply — Your Year, Replayed",
+    description:
+      "Your digital year, replayed. Discover your yearly stats, achievements, streaks and highlights across GitHub, LeetCode and more.",
+    url: "https://recap-ly.vercel.app",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Recaply — Your Year, Replayed",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Recaply — Your Year, Replayed",
+    description:
+      "Your digital year, replayed. Discover your yearly stats, achievements, streaks and highlights across GitHub, LeetCode and more.",
+    images: ["/opengraph-image"],
+  },
+
   robots: {
     index: true,
     follow: true,
