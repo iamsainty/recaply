@@ -1,7 +1,10 @@
+
 import type { Metadata } from "next";
 import type { GithubRecapData } from "@/types/github";
 
 const SITE_URL = "https://recap-ly.vercel.app";
+const S3_BASE_URL =
+  "https://recap-ly.s3.ap-south-1.amazonaws.com";
 
 export function getGithubRecapMetadata(
   recap: {
@@ -26,6 +29,9 @@ export function getGithubRecapMetadata(
   const canonicalUrl =
     `${SITE_URL}/github/recap-${recap.recapId}/view`;
 
+  const imageUrl =
+    `${S3_BASE_URL}/og/recap-${recap.recapId}`;
+
   return {
     title,
     description,
@@ -47,11 +53,21 @@ export function getGithubRecapMetadata(
       title,
       description,
       siteName: "Recaply",
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${displayName}'s ${recap.year} GitHub Year in Review`,
+          type: "image/png",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [imageUrl],
     },
   };
 }

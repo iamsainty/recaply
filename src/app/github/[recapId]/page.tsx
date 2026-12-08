@@ -9,21 +9,26 @@ interface Props {
 }
 
 const SITE_URL = "https://recap-ly.vercel.app";
+const S3_BASE_URL = "https://recap-ly.s3.ap-south-1.amazonaws.com";
 
 export const instant = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { recapId } = await params;
 
-  const imageUrl = `${SITE_URL}/github/${encodeURIComponent(
-    recapId
-  )}/opengraph-image`;
+  const normalizedRecapId = recapId.startsWith("recap-")
+    ? recapId
+    : `recap-${recapId}`;
+
+  const imageUrl = `${S3_BASE_URL}/og/${encodeURIComponent(normalizedRecapId)}`;
+
+  const pageUrl = `${SITE_URL}/github/${encodeURIComponent(recapId)}`;
 
   return {
     title: "Your GitHub Recap",
     description: "View your personal GitHub year in review on Recaply.",
     alternates: {
-      canonical: `/github/${encodeURIComponent(recapId)}`,
+      canonical: pageUrl,
     },
     robots: {
       index: true,
@@ -34,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Recaply",
       title: "Your GitHub Recap",
       description: "View your personal GitHub year in review on Recaply.",
-      url: `${SITE_URL}/github/${encodeURIComponent(recapId)}`,
+      url: pageUrl,
       images: [
         {
           url: imageUrl,
