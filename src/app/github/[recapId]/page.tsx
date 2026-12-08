@@ -10,6 +10,8 @@ interface Props {
 
 const SITE_URL = "https://recap-ly.vercel.app";
 
+export const instant = false;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { recapId } = await params;
 

@@ -12,6 +12,8 @@ interface Props {
   }>;
 }
 
+export const instant = false;
+
 function normalizeRecapId(recapId: string): string {
   return recapId.replace(/^recap-/, "");
 }
