@@ -8,7 +8,7 @@ export default function HeroSection() {
     <>
       <main className="winter-hero">
         {/* Background */}
-        <div className="winter-sky">
+        <div className="winter-sky" aria-hidden="true">
           <div className="sun-glow" />
           <div className="sun" />
 
@@ -35,7 +35,6 @@ export default function HeroSection() {
             className="mountain-layer mountain-far"
             viewBox="0 0 1440 430"
             preserveAspectRatio="none"
-            aria-hidden="true"
           >
             <path
               d="M0 340L140 205L240 278L425 75L580 245L730 100L890 260L1080 65L1240 235L1370 140L1440 220V430H0Z"
@@ -60,7 +59,6 @@ export default function HeroSection() {
             className="mountain-layer mountain-near"
             viewBox="0 0 1440 400"
             preserveAspectRatio="none"
-            aria-hidden="true"
           >
             <path
               d="M0 260L170 125L290 225L470 75L640 250L830 105L1010 245L1190 95L1350 225L1440 150V400H0Z"
@@ -82,13 +80,13 @@ export default function HeroSection() {
         </div>
 
         {/* Snowy ground */}
-        <div className="snow-ground">
+        <div className="snow-ground" aria-hidden="true">
           <div className="snow-hill snow-hill-one" />
           <div className="snow-hill snow-hill-two" />
           <div className="snow-ground-highlight" />
         </div>
 
-        {/* Desktop content */}
+        {/* Main content */}
         <div className="hero-content">
           <div className="hero-left">
             <div className="hero-intro">
@@ -108,18 +106,6 @@ export default function HeroSection() {
         <div className="snowfall snowfall-back" aria-hidden="true" />
         <div className="snowfall snowfall-middle" aria-hidden="true" />
         <div className="snowfall snowfall-front" aria-hidden="true" />
-
-        {/* Mobile message */}
-        <div className="desktop-only-message">
-          <div className="mobile-snow-icon">❄</div>
-          <h1>Hold on, snow buddy!</h1>
-          <p>
-            Recaply is best experienced on a desktop.
-            <br />
-            Open it on a bigger screen to unwrap your year.
-          </p>
-          <span>See you on the other side!</span>
-        </div>
       </main>
 
       <style jsx global>{`
@@ -243,6 +229,7 @@ export default function HeroSection() {
           from {
             translate: -30px 0;
           }
+
           to {
             translate: 100px 0;
           }
@@ -345,13 +332,14 @@ export default function HeroSection() {
           z-index: 3;
           width: 100%;
           max-width: 560px;
+          min-width: 0;
         }
 
         .hero-intro {
           display: flex;
           flex-direction: column;
           gap: 8px;
-          margin: 0 0 50 0;
+          margin: 0 0 50px;
         }
 
         .hero-intro h1 {
@@ -373,8 +361,8 @@ export default function HeroSection() {
         }
 
         /* =====================================
-   PLATFORM LIST
-===================================== */
+           PLATFORM LIST
+        ===================================== */
 
         .platform-list {
           width: 100%;
@@ -423,8 +411,8 @@ export default function HeroSection() {
         }
 
         /* =====================================
-   PLATFORM CARD
-===================================== */
+           PLATFORM CARD
+        ===================================== */
 
         .platform-card {
           --card-accent: #7189c9;
@@ -464,8 +452,6 @@ export default function HeroSection() {
           box-shadow: 0 15px 32px rgba(76, 121, 151, 0.16),
             0 3px 8px rgba(76, 121, 151, 0.06), inset 0 1px 0 #fff;
         }
-
-        /* Platform-specific accents */
 
         .platform-card-github {
           --card-accent: #7189c9;
@@ -544,7 +530,7 @@ export default function HeroSection() {
           align-items: center;
           justify-content: space-between;
           gap: 10px;
-          margin: 0 0 20 0;
+          margin: 0 0 20px;
         }
 
         .platform-card-brand {
@@ -693,6 +679,7 @@ export default function HeroSection() {
         .platform-card-form button:disabled {
           box-shadow: none;
           cursor: not-allowed;
+          opacity: 0.65;
         }
 
         .platform-button-arrow {
@@ -727,14 +714,8 @@ export default function HeroSection() {
           margin-top: 8px;
           color: #c34e54;
           font-size: 12px;
-          font-family: sans-serif;
           line-height: 1.4;
           font-family: var(--font-display), cursive;
-        }
-
-        .platform-card-form button:disabled {
-          opacity: 0.65;
-          cursor: not-allowed;
         }
 
         /* Animation */
@@ -748,42 +729,6 @@ export default function HeroSection() {
           to {
             opacity: 1;
             transform: translateY(0);
-          }
-        }
-
-        /* Accessibility */
-
-        @media (prefers-reduced-motion: reduce) {
-          .platform-card,
-          .platform-card-form button,
-          .platform-button-arrow {
-            animation: none;
-            transition: none;
-          }
-
-          .platform-card:hover {
-            transform: none;
-          }
-        }
-
-        /* Smaller screens */
-
-        @media (max-width: 900px) {
-          .platform-card {
-            padding: 16px;
-          }
-
-          .platform-card-status {
-            font-size: 8px;
-            padding: 5px 7px;
-          }
-
-          .platform-card-description {
-            margin-left: 0;
-          }
-
-          .platform-card-form button {
-            min-width: 88px;
           }
         }
 
@@ -915,6 +860,7 @@ export default function HeroSection() {
           100% {
             transform: translateY(0);
           }
+
           50% {
             transform: translateY(-9px);
           }
@@ -925,6 +871,7 @@ export default function HeroSection() {
           100% {
             transform: rotate(3deg) translateY(0);
           }
+
           50% {
             transform: rotate(3deg) translateY(-6px);
           }
@@ -935,6 +882,7 @@ export default function HeroSection() {
             opacity: 0.45;
             scale: 0.8;
           }
+
           to {
             opacity: 1;
             scale: 1.15;
@@ -992,88 +940,288 @@ export default function HeroSection() {
           from {
             background-position: 0 -100px;
           }
+
           to {
             background-position: 50px 100vh;
           }
         }
 
         /* =====================================
-           MOBILE EXPERIENCE
+           TABLET
         ===================================== */
 
-        .desktop-only-message {
-          display: none;
+        @media (min-width: 768px) and (max-width: 1024px) {
+          .hero-content {
+            width: calc(100% - 64px);
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 18px;
+          }
+
+          .hero-intro {
+            margin-bottom: 28px;
+          }
+
+          .hero-intro h1 {
+            font-size: clamp(3.5rem, 7vw, 5rem);
+          }
+
+          .platform-card {
+            width: 100%;
+            padding: 16px;
+          }
+
+          .platform-card-form {
+            gap: 7px;
+          }
+
+          .platform-card-form button {
+            min-width: 88px;
+            padding: 0 10px;
+          }
+
+          .santa-scene {
+            width: 100%;
+          }
+
+          .santa-callout {
+            right: 0;
+            padding: 12px 15px;
+          }
         }
+
+        /* =====================================
+           MOBILE
+        ===================================== */
 
         @media (max-width: 767px) {
           .winter-hero {
-            display: grid;
+            display: flex;
+            flex-direction: column;
             min-height: 100svh;
-            place-items: center;
-            padding: 25px;
+            padding: 0;
+            overflow: hidden;
           }
 
           .winter-sky {
             inset: 0;
           }
 
-          .mountain-layer {
-            height: 45%;
+          .sun-glow {
+            top: 3%;
+            left: 55%;
+            width: 250px;
+            height: 250px;
           }
 
-          .snow-ground {
-            height: 25%;
+          .sun {
+            top: 7%;
+            left: 72%;
+            width: 65px;
+            height: 65px;
           }
 
-          .hero-content {
+          .cloud-one {
+            top: 9%;
+            left: -5%;
+            transform: scale(0.75);
+          }
+
+          .cloud-two {
+            top: 21%;
+            left: 55%;
+            transform: scale(0.6);
+          }
+
+          .cloud-three {
             display: none;
           }
 
-          .desktop-only-message {
-            position: relative;
-            z-index: 6;
+          .mountain-layer {
+            height: 38%;
+          }
+
+          .mountain-near {
+            height: 30%;
+          }
+
+          .snow-ground {
+            bottom: -5%;
+            height: 23%;
+          }
+
+          .hero-content {
             display: flex;
             flex-direction: column;
             align-items: center;
-            max-width: 360px;
+            gap: 10px;
+            width: 100%;
+            min-height: auto;
+            margin: 0;
+            padding: 55px 20px 55px;
+          }
+
+          .hero-left {
+            width: 100%;
+            max-width: 480px;
+          }
+
+          .hero-intro {
+            align-items: center;
+            gap: 6px;
+            margin: 0 0 28px;
             text-align: center;
           }
 
-          .mobile-snow-icon {
-            display: grid;
-            width: 76px;
-            height: 76px;
-            place-items: center;
-            border: 1px solid white;
-            border-radius: 24px;
-            background: rgba(255, 255, 255, 0.75);
-            color: #72a9c6;
-            font-size: 38px;
-            box-shadow: 0 10px 25px rgba(69, 116, 145, 0.12);
+          .hero-intro h1 {
+            font-size: clamp(3.4rem, 14vw, 4.5rem);
+            line-height: 1.1;
           }
 
-          .desktop-only-message h1 {
-            margin-top: 25px;
-            color: #31536e;
-            font-family: var(--font-display), cursive;
-            font-size: 30px;
-            font-weight: 400;
+          .hero-intro p {
+            font-size: 1.05rem;
           }
 
-          .desktop-only-message p {
-            margin-top: 12px;
-            color: #63869b;
-            font-size: 13px;
-            line-height: 1.8;
+          .platform-list {
+            width: 100%;
           }
 
-          .desktop-only-message > span {
-            margin-top: 20px;
-            color: #8ca9b8;
-            font-size: 11px;
-            font-weight: 700;
+          .platform-list-heading {
+            margin-bottom: 12px;
+          }
+
+          .platform-list-cards {
+            gap: 13px;
+          }
+
+          .platform-card {
+            width: 100%;
+            padding: 17px;
+            border-radius: 19px;
+          }
+
+          .platform-card-heading {
+            margin-bottom: 16px;
+          }
+
+          .platform-card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            font-size: 21px;
+          }
+
+          .platform-card-name h2 {
+            font-size: 20px;
+          }
+
+          .platform-card-form {
+            gap: 8px;
+          }
+
+          .platform-input-wrapper {
+            height: 45px;
+            padding: 0 10px;
+          }
+
+          .platform-card-form button {
+            min-width: 94px;
+            height: 45px;
+            padding: 0 10px;
+            font-size: 10px;
+          }
+
+          .hero-right {
+            width: 100%;
+            height: auto;
+            min-height: 0;
+            margin-top: 5px;
+          }
+
+          .santa-scene {
+            width: min(78%, 290px);
+            max-width: 290px;
+          }
+
+          .santa-callout {
+            top: 5%;
+            right: -4%;
+            padding: 10px 13px;
+            border-radius: 15px 15px 15px 5px;
+          }
+
+          .santa-callout p {
+            font-size: 15px;
+          }
+
+          .callout-small {
+            font-size: 7px;
+          }
+
+          .santa-sparkles span:nth-child(1) {
+            font-size: 20px;
+          }
+
+          .santa-sparkles span:nth-child(2) {
+            font-size: 23px;
+          }
+
+          .santa-sparkles span:nth-child(3) {
+            font-size: 17px;
+          }
+
+          .santa-sparkles span:nth-child(4) {
+            font-size: 17px;
+          }
+
+          .snowfall-front {
+            opacity: 0.55;
           }
         }
+
+        /* =====================================
+           VERY SMALL PHONES
+        ===================================== */
+
+        @media (max-width: 380px) {
+          .hero-content {
+            padding-right: 14px;
+            padding-left: 14px;
+          }
+
+          .platform-card {
+            padding: 14px;
+          }
+
+          .platform-card-name h2 {
+            font-size: 18px;
+          }
+
+          .platform-card-form {
+            gap: 6px;
+          }
+
+          .platform-card-form button {
+            min-width: 82px;
+            padding: 0 8px;
+            font-size: 9px;
+          }
+
+          .platform-input-wrapper {
+            padding: 0 8px;
+          }
+
+          .platform-input-wrapper input {
+            font-size: 14px;
+          }
+
+          .santa-scene {
+            width: min(85%, 260px);
+          }
+        }
+
+        /* =====================================
+           SHORT DESKTOP SCREENS
+        ===================================== */
 
         @media (min-width: 768px) and (max-height: 760px) {
           .hero-content {
@@ -1108,15 +1256,25 @@ export default function HeroSection() {
           }
         }
 
+        /* =====================================
+           ACCESSIBILITY
+        ===================================== */
+
         @media (prefers-reduced-motion: reduce) {
           .cloud,
           .santa-scene,
           .santa-callout,
           .santa-sparkles span,
           .snowfall,
-          .platform-card {
+          .platform-card,
+          .platform-card-form button,
+          .platform-button-arrow {
             animation: none !important;
             transition: none !important;
+          }
+
+          .platform-card:hover {
+            transform: none;
           }
         }
       `}</style>

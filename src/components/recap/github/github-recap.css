@@ -266,21 +266,21 @@
 ========================================================= */
 
 .recap-layout {
-  display: grid;
-  width: 100%;
-  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
-  align-items: center;
-  gap: 48px;
-  margin: 0 auto;
-}
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 48px;
+    margin: 0 auto;
+  }
 
-.recap-cards-column {
-  display: flex;
-  width: 90%;
-  min-width: 0;
-  flex-direction: column;
-  align-items: center;
-}
+  .recap-cards-column {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+  }
 
 .recap-column-heading {
   display: flex;
@@ -1194,28 +1194,30 @@
 /* =========================================================
    SHARE PANEL
 ========================================================= */
-
 .recap-share-column {
-  width: 100%;
-  min-width: 0;
-  padding: 15px 0;
-}
-
-.github-share-panel {
-  position: relative;
-  overflow: visible;
-  width: 80%;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--recap-ink);
-}
-
-.github-share-panel::before {
-  display: none;
-}
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 0;
+  }
+  
+  .github-share-panel {
+    position: relative;
+    width: min(100%, 420px);
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--recap-ink);
+  }
+  
+  .github-share-panel::before {
+    display: none;
+  }
 
 .github-share-panel h2 {
   margin: 13px 0 12px;
@@ -1514,11 +1516,17 @@
     width: min(100%, 340px);
     height: 420px;
   }
-
   .recap-share-column {
-    width: min(100%, 480px);
+    display: flex;
+    max-width: 80%;
+    justify-content: center;
     margin: 0 auto;
     padding: 0;
+  }
+  
+  .github-share-panel {
+    width: min(100%, 420px);
+    margin: 0 auto;
   }
 
   .github-share-panel h2 {
