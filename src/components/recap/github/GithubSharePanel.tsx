@@ -51,7 +51,9 @@ export default function GithubSharePanel({
 
   const shareText = [
     `My ${year} GitHub Recap on Recaply ${archetype.emoji}`,
-    `• ${data.activity.totalContributions.toLocaleString("en-US")} contributions across ${data.activity.activeDays} days`,
+    `• ${data.activity.totalContributions.toLocaleString(
+      "en-US"
+    )} contributions across ${data.activity.activeDays} days`,
     `• ${data.activity.longestStreak}-day longest streak`,
     topLang ? `• Top language: ${topLang}` : null,
     "",
@@ -103,8 +105,14 @@ export default function GithubSharePanel({
   }
 
   function getExportCards() {
+    const container = document.getElementById("github-export-container");
+
+    if (!container) {
+      throw new Error("GitHub export container not found.");
+    }
+
     return Array.from(
-      document.querySelectorAll<HTMLElement>("[data-export-card]")
+      container.querySelectorAll<HTMLElement>("[data-export-card]")
     );
   }
 
