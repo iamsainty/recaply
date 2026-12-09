@@ -59,7 +59,19 @@ export default function HeroSection() {
           isolation: isolate;
           background: #c9e7f5;
           color: #29465d;
-          padding: 5%;
+          padding: 0 5%;
+        }
+
+        .not-found-footer {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          padding-bottom: 24px;
+          color: #67879b;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 1.6px;
         }
 
         /* =====================================
@@ -77,7 +89,8 @@ export default function HeroSection() {
           min-height: 100vh;
           min-height: 100svh;
           margin: 0 auto;
-          padding: 44px 0 56px;
+          padding: 44px 0 56px 0;
+          padding-bottom: 0;
         }
 
         .hero-left {
