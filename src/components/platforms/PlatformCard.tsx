@@ -1,13 +1,17 @@
 import { useState, type CSSProperties, type SyntheticEvent } from "react";
+import { useRouter } from "next/navigation";
+import { FiArrowUpRight, FiLoader } from "react-icons/fi";
+
 import type { Platform } from "@/types/platform";
 import PlatformIcon from "./PlatformIcon";
-import { useRouter } from "next/navigation";
 import { usePlatformRecap } from "@/hooks/platforms/usePlatformRecap";
 import { storeGithubRecap } from "@/utils/storage/recap";
 
 interface PlatformCardProps {
   platform: Platform;
 }
+
+const SAMPLE_USERNAMES = ["iamsainty", "shadcn"];
 
 const platformThemes = {
   github: {
@@ -32,27 +36,27 @@ const platformThemes = {
 
 export default function PlatformCard({ platform }: PlatformCardProps) {
   const router = useRouter();
-
   const [username, setUsername] = useState("");
+  const { loading, loadingStep, error, clearError, generateRecap } =
+    usePlatformRecap();
 
-  const { loading, error, generateRecap } = usePlatformRecap();
+  const available = platform.status === "available";
+  const theme = platformThemes[platform.id as keyof typeof platformThemes];
+
+  async function submitUsername(targetUsername: string) {
+    if (!available || loading) return;
+
+    const recap = await generateRecap(targetUsername);
+    if (recap) {
+      await storeGithubRecap(recap);
+      router.push(`/github/recap-${recap.data.recapId}`);
+    }
+  }
 
   const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
-
-    if (platform.id !== "github") return;
-
-    const recap = await generateRecap(username);
-
-    if (recap) {
-      storeGithubRecap(recap);
-
-      router.push(`/github/recap-${recap.data.recapId}`);
-    }
+    await submitUsername(username);
   };
-  const theme = platformThemes[platform.id as keyof typeof platformThemes];
-
-  const available = platform.status === "available";
 
   const style = {
     "--card-accent": theme.accent,
@@ -65,7 +69,9 @@ export default function PlatformCard({ platform }: PlatformCardProps) {
 
   return (
     <article
-      className={`platform-card platform-card-${platform.id}`}
+      className={`platform-card platform-card-${platform.id} ${
+        !available ? "platform-card-soon" : ""
+      }`}
       style={style}
     >
       {/* Decorative winter elements */}
@@ -89,34 +95,88 @@ export default function PlatformCard({ platform }: PlatformCardProps) {
               <span>{theme.label}</span>
             </div>
           </div>
+
+          <span
+            className={`platform-status-pill ${
+              available ? "status-live" : "status-soon"
+            }`}
+          >
+            {available ? "2026 Live" : "Coming soon"}
+          </span>
         </div>
 
         {/* Username form */}
         <form className="platform-card-form" onSubmit={handleSubmit}>
           <div className="platform-input-wrapper">
-            <span className="platform-input-prefix">@</span>
+            <span className="platform-input-prefix" aria-hidden="true">
+              @
+            </span>
 
             <input
               type="text"
               aria-label={`${platform.name} username`}
-              placeholder={`${platform.name} username`}
-              autoComplete="off"
+              placeholder={
+                available
+                  ? "Enter username or GitHub URL"
+                  : `${platform.name} recap arriving soon`
+              }
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
               value={username}
-              onChange={(event) => setUsername(event.target.value)}
+              onChange={(event) => {
+                setUsername(event.target.value);
+                if (error) clearError();
+              }}
               disabled={!available || loading}
             />
           </div>
 
           <button type="submit" disabled={!available || loading}>
-            <span>
-              {loading ? "Generating..." : available ? "Let's go" : "Soon"}
-            </span>
-
-            {available && !loading && (
-              <span className="platform-button-arrow">↗</span>
+            {loading ? (
+              <>
+                <FiLoader className="platform-spinner" aria-hidden="true" />
+                <span>Wrapping</span>
+              </>
+            ) : (
+              <>
+                <span>{available ? "Unwrap" : "Soon"}</span>
+                {available && (
+                  <FiArrowUpRight
+                    className="platform-button-arrow"
+                    aria-hidden="true"
+                  />
+                )}
+              </>
             )}
           </button>
         </form>
+
+        {available && loading && (
+          <p className="platform-loading-status" aria-live="polite">
+            {loadingStep}
+          </p>
+        )}
+
+        {available && !loading && (
+          <div className="platform-examples">
+            <span>Try an example:</span>
+            {SAMPLE_USERNAMES.map((sample) => (
+              <button
+                key={sample}
+                type="button"
+                className="platform-example-chip"
+                onClick={() => {
+                  setUsername(sample);
+                  clearError();
+                  void submitUsername(sample);
+                }}
+              >
+                @{sample}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {error && (

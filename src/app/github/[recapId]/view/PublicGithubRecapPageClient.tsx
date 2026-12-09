@@ -1,9 +1,9 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 
 import GithubRecap from "@/components/recap/github/GithubRecap";
+import RecapStateView from "@/components/recap/github/RecapStateView";
 import { getGithubRecap } from "@/utils/storage/recap";
 
 import type { GithubRecapResponse } from "@/types/github";
@@ -23,6 +23,7 @@ export default function PublicGithubRecapPageClient({ recapId }: Props) {
     async function loadRecap() {
       try {
         setLoading(true);
+        setError(null);
 
         const normalizedRecapId = recapId.replace(/^recap-/, "");
         const fetchedRecap = await getGithubRecap(normalizedRecapId);
@@ -30,10 +31,10 @@ export default function PublicGithubRecapPageClient({ recapId }: Props) {
         if (isMounted) {
           setRecap(fetchedRecap);
         }
-      } catch (error) {
+      } catch (err) {
         if (isMounted) {
           setError(
-            error instanceof Error ? error.message : "Unable to load recap."
+            err instanceof Error ? err.message : "Unable to load recap."
           );
         }
       } finally {
@@ -51,15 +52,18 @@ export default function PublicGithubRecapPageClient({ recapId }: Props) {
   }, [recapId]);
 
   if (loading) {
-    return <div className="recap-loading">Loading recap...</div>;
+    return (
+      <RecapStateView mode="loading" message="Opening shared recap..." />
+    );
   }
 
   if (error || !recap) {
     return (
-      <div className="recap-loading">
-        <h2>Recap not found</h2>
-        <p>{error || "We couldn't find this recap."}</p>
-      </div>
+      <RecapStateView
+        mode="error"
+        title="Recap not found"
+        message={error || "We couldn't find this recap."}
+      />
     );
   }
 

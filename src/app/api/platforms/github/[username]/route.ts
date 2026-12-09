@@ -96,6 +96,7 @@ export async function GET(
       message: "GitHub recap generated successfully",
       data: {
         recapId: savedRecap.recapId,
+        year,
         ogImageUrl,
         ...data,
       },

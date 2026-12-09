@@ -2,96 +2,27 @@
 
 import PlatformGrid from "@/components/platforms/PlatformGrid";
 import SantaIllustration from "../hero/SantaIllustration";
+import WinterScene from "@/components/common/WinterScene";
 
 export default function HeroSection() {
   return (
     <>
       <main className="winter-hero">
-        {/* Background */}
-        <div className="winter-sky" aria-hidden="true">
-          <div className="sun-glow" />
-          <div className="sun" />
-
-          <div className="cloud cloud-one">
-            <span />
-            <span />
-            <span />
-          </div>
-
-          <div className="cloud cloud-two">
-            <span />
-            <span />
-            <span />
-          </div>
-
-          <div className="cloud cloud-three">
-            <span />
-            <span />
-            <span />
-          </div>
-
-          {/* Distant mountains */}
-          <svg
-            className="mountain-layer mountain-far"
-            viewBox="0 0 1440 430"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0 340L140 205L240 278L425 75L580 245L730 100L890 260L1080 65L1240 235L1370 140L1440 220V430H0Z"
-              fill="#B5D7E8"
-            />
-            <path
-              d="M340 143L425 75L493 150L452 137L426 158L400 129L378 148Z"
-              fill="#FFFFFF"
-            />
-            <path
-              d="M665 157L730 100L800 177L762 160L731 183L708 158Z"
-              fill="#FFFFFF"
-            />
-            <path
-              d="M1014 125L1080 65L1152 147L1110 132L1080 152L1055 124Z"
-              fill="#FFFFFF"
-            />
-          </svg>
-
-          {/* Near mountains */}
-          <svg
-            className="mountain-layer mountain-near"
-            viewBox="0 0 1440 400"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0 260L170 125L290 225L470 75L640 250L830 105L1010 245L1190 95L1350 225L1440 150V400H0Z"
-              fill="#8FBBD2"
-            />
-            <path
-              d="M405 124L470 75L532 143L495 131L469 153L445 128Z"
-              fill="#F7FCFF"
-            />
-            <path
-              d="M770 150L830 105L892 164L853 153L830 176L806 149Z"
-              fill="#F7FCFF"
-            />
-            <path
-              d="M1135 142L1190 95L1252 158L1216 146L1190 168L1166 143Z"
-              fill="#F7FCFF"
-            />
-          </svg>
-        </div>
-
-        {/* Snowy ground */}
-        <div className="snow-ground" aria-hidden="true">
-          <div className="snow-hill snow-hill-one" />
-          <div className="snow-hill snow-hill-two" />
-          <div className="snow-ground-highlight" />
-        </div>
+        <WinterScene showSnowfall />
 
         {/* Main content */}
         <div className="hero-content">
           <div className="hero-left">
             <div className="hero-intro">
+              <div className="hero-eyebrow">
+                <span className="hero-eyebrow-dot" />
+                <span>2026 YEAR IN REVIEW</span>
+              </div>
               <h1>Recaply</h1>
-              <p>See how far you've come.</p>
+              <p>
+                Turn your GitHub commits, streaks &amp; top languages into a
+                shareable winter story.
+              </p>
             </div>
 
             <PlatformGrid />
@@ -101,11 +32,17 @@ export default function HeroSection() {
             <SantaIllustration />
           </div>
         </div>
-
-        {/* Snowfall */}
-        <div className="snowfall snowfall-back" aria-hidden="true" />
-        <div className="snowfall snowfall-middle" aria-hidden="true" />
-        <div className="snowfall snowfall-front" aria-hidden="true" />
+        <footer className="not-found-footer desktop-footer">
+          <a
+            href="https://hey-sainty.vercel.app/"
+            target="_blank"
+            rel="noopener"
+          >
+            <span>
+              Designed and Developed with &hearts; by Priyanshu Chaurasiya
+            </span>
+          </a>
+        </footer>
       </main>
 
       <style jsx global>{`
@@ -122,191 +59,7 @@ export default function HeroSection() {
           isolation: isolate;
           background: #c9e7f5;
           color: #29465d;
-        }
-
-        /* =====================================
-           SKY
-        ===================================== */
-
-        .winter-sky {
-          position: absolute;
-          inset: 0 0 20%;
-          overflow: hidden;
-          background: linear-gradient(
-            180deg,
-            #91d0ed 0%,
-            #c4e8f7 48%,
-            #e8f7fc 100%
-          );
-        }
-
-        .sun-glow {
-          position: absolute;
-          top: 6%;
-          left: 68%;
-          width: 380px;
-          height: 380px;
-          border-radius: 50%;
-          background: rgba(255, 255, 255, 0.28);
-          filter: blur(55px);
-        }
-
-        .sun {
-          position: absolute;
-          top: 13%;
-          left: 73%;
-          width: 95px;
-          height: 95px;
-          border-radius: 50%;
-          background: #fff4ce;
-          box-shadow: 0 0 75px rgba(255, 247, 210, 0.7);
-        }
-
-        /* =====================================
-           CLOUDS
-        ===================================== */
-
-        .cloud {
-          position: absolute;
-          display: flex;
-          align-items: center;
-          width: 150px;
-          height: 45px;
-          animation: cloudFloat 35s linear infinite alternate;
-        }
-
-        .cloud span {
-          position: absolute;
-          display: block;
-          border-radius: 50%;
-          background: rgba(255, 255, 255, 0.9);
-        }
-
-        .cloud span:nth-child(1) {
-          left: 15px;
-          bottom: 0;
-          width: 75px;
-          height: 38px;
-          border-radius: 35px;
-        }
-
-        .cloud span:nth-child(2) {
-          left: 48px;
-          bottom: 10px;
-          width: 58px;
-          height: 52px;
-        }
-
-        .cloud span:nth-child(3) {
-          left: 83px;
-          bottom: 0;
-          width: 58px;
-          height: 36px;
-        }
-
-        .cloud-one {
-          top: 13%;
-          left: 7%;
-          transform: scale(1.1);
-        }
-
-        .cloud-two {
-          top: 27%;
-          left: 48%;
-          transform: scale(0.8);
-          animation-duration: 43s;
-          animation-direction: alternate-reverse;
-        }
-
-        .cloud-three {
-          top: 9%;
-          left: 83%;
-          transform: scale(1.35);
-          animation-duration: 50s;
-        }
-
-        @keyframes cloudFloat {
-          from {
-            translate: -30px 0;
-          }
-
-          to {
-            translate: 100px 0;
-          }
-        }
-
-        /* =====================================
-           MOUNTAINS
-        ===================================== */
-
-        .mountain-layer {
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          width: 100%;
-          height: 65%;
-        }
-
-        .mountain-far {
-          opacity: 0.9;
-        }
-
-        .mountain-near {
-          height: 52%;
-        }
-
-        /* =====================================
-           SNOW GROUND
-        ===================================== */
-
-        .snow-ground {
-          position: absolute;
-          z-index: 1;
-          right: -5%;
-          bottom: -12%;
-          left: -5%;
-          height: 43%;
-          border-radius: 50% 50% 0 0 / 14% 14% 0 0;
-          background: linear-gradient(
-            180deg,
-            #f9fdff 0%,
-            #e9f6fc 60%,
-            #d8edf7 100%
-          );
-          box-shadow: 0 -12px 35px rgba(255, 255, 255, 0.4);
-        }
-
-        .snow-hill {
-          position: absolute;
-          bottom: 60%;
-          width: 55%;
-          height: 75px;
-          border-radius: 50%;
-          background: rgba(255, 255, 255, 0.8);
-          filter: blur(1px);
-        }
-
-        .snow-hill-one {
-          left: -10%;
-          transform: rotate(-4deg);
-        }
-
-        .snow-hill-two {
-          right: -10%;
-          bottom: 48%;
-          height: 110px;
-          transform: rotate(4deg);
-        }
-
-        .snow-ground-highlight {
-          position: absolute;
-          top: 18%;
-          left: 25%;
-          width: 50%;
-          height: 40px;
-          border-radius: 50%;
-          background: rgba(255, 255, 255, 0.45);
-          filter: blur(20px);
+          padding: 5%;
         }
 
         /* =====================================
@@ -317,47 +70,71 @@ export default function HeroSection() {
           position: relative;
           z-index: 4;
           display: grid;
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: 1.05fr 0.95fr;
           align-items: center;
-          gap: 35px;
-          width: min(1240px, calc(100% - 100px));
+          gap: 40px;
+          width: min(1200px, calc(100% - 80px));
           min-height: 100vh;
           min-height: 100svh;
           margin: 0 auto;
-          padding: 55px 0 65px;
+          padding: 44px 0 56px;
         }
 
         .hero-left {
           position: relative;
           z-index: 3;
           width: 100%;
-          max-width: 560px;
+          max-width: 540px;
           min-width: 0;
         }
 
         .hero-intro {
           display: flex;
           flex-direction: column;
+          gap: 10px;
+          margin: 0 0 32px;
+        }
+
+        .hero-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          align-self: flex-start;
           gap: 8px;
-          margin: 0 0 50px;
+          padding: 6px 12px;
+          border: 1px solid rgba(255, 255, 255, 0.88);
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.55);
+          backdrop-filter: blur(8px);
+          color: #3f6c8a;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 1.4px;
+        }
+
+        .hero-eyebrow-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #4384a9;
+          box-shadow: 0 0 0 3px rgba(67, 132, 169, 0.2);
         }
 
         .hero-intro h1 {
           margin: 0;
           font-family: var(--font-display), cursive;
-          font-size: clamp(4rem, 7vw, 6rem);
-          line-height: 1;
-          color: #315b7b;
-          text-shadow: 3px 4px 0 #c5e2f2;
+          font-size: clamp(3.6rem, 6.2vw, 5.4rem);
+          line-height: 1.02;
+          color: #2c5270;
+          text-shadow: 3px 4px 0 rgba(255, 255, 255, 0.72);
         }
 
         .hero-intro p {
           margin: 0;
-          font-family: var(--font-display), cursive;
-          font-size: clamp(1.1rem, 2vw, 1.4rem);
-          font-weight: 600;
-          letter-spacing: 0.2px;
-          color: #49647b;
+          max-width: 460px;
+          font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+          font-weight: 500;
+          line-height: 1.55;
+          color: #46667e;
         }
 
         /* =====================================
@@ -368,45 +145,10 @@ export default function HeroSection() {
           width: 100%;
         }
 
-        .platform-list-heading {
-          display: flex;
-          align-items: center;
-          gap: 11px;
-          margin-bottom: 14px;
-        }
-
-        .heading-snowflake {
-          display: grid;
-          width: 34px;
-          height: 34px;
-          flex-shrink: 0;
-          place-items: center;
-          border: 1px solid rgba(255, 255, 255, 0.9);
-          border-radius: 12px;
-          background: rgba(255, 255, 255, 0.75);
-          color: #78a8c4;
-          font-size: 19px;
-          box-shadow: 0 4px 12px rgba(76, 126, 156, 0.09);
-        }
-
-        .platform-list-heading p {
-          color: #527d96;
-          font-size: 10px;
-          font-weight: 850;
-          letter-spacing: 1.6px;
-        }
-
-        .platform-list-heading > div > span {
-          display: block;
-          margin-top: 3px;
-          color: #7895a7;
-          font-size: 11px;
-        }
-
         .platform-list-cards {
           display: flex;
           flex-direction: column;
-          gap: 15px;
+          gap: 16px;
           width: 100%;
         }
 
@@ -425,50 +167,36 @@ export default function HeroSection() {
           position: relative;
           isolation: isolate;
           overflow: hidden;
-          width: 90%;
-          padding: 19px 20px 17px;
-          border: 1px solid rgba(255, 255, 255, 0.95);
-          border-radius: 21px;
+          width: 100%;
+          padding: 20px 22px 18px;
+          border: 1px solid rgba(255, 255, 255, 0.96);
+          border-radius: 22px;
           background: linear-gradient(
             135deg,
-            rgba(255, 255, 255, 0.98) 0%,
-            rgba(245, 250, 255, 0.96) 100%
+            rgba(255, 255, 255, 0.97) 0%,
+            rgba(246, 251, 255, 0.94) 100%
           );
-          box-shadow: 0 9px 24px rgba(76, 121, 151, 0.12),
-            0 2px 5px rgba(76, 121, 151, 0.05),
+          box-shadow: 0 12px 28px rgba(64, 112, 145, 0.12),
+            0 2px 6px rgba(64, 112, 145, 0.06),
             inset 0 1px 0 rgba(255, 255, 255, 1);
-          transition: transform 220ms ease, box-shadow 220ms ease,
-            border-color 220ms ease;
-          animation: cardEnter 650ms ease both;
+          transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 220ms ease, border-color 220ms ease;
+          animation: cardEnter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .platform-card:nth-child(2) {
-          animation-delay: 120ms;
+          animation-delay: 110ms;
         }
 
-        .platform-card:hover {
-          transform: translateY(-4px);
-          border-color: rgba(255, 255, 255, 1);
-          box-shadow: 0 15px 32px rgba(76, 121, 151, 0.16),
-            0 3px 8px rgba(76, 121, 151, 0.06), inset 0 1px 0 #fff;
+        .platform-card:not(.platform-card-soon):hover {
+          transform: translateY(-3px);
+          border-color: #ffffff;
+          box-shadow: 0 18px 36px rgba(64, 112, 145, 0.16),
+            0 4px 10px rgba(64, 112, 145, 0.08), inset 0 1px 0 #fff;
         }
 
-        .platform-card-github {
-          --card-accent: #7189c9;
-          --card-accent-dark: #49669f;
-          --card-soft: #eaf1fc;
-          --card-glow: #d9e6fa;
-          --card-button: #5879b8;
-          --card-button-hover: #45669f;
-        }
-
-        .platform-card-leetcode {
-          --card-accent: #d99a59;
-          --card-accent-dark: #a96d35;
-          --card-soft: #fff3e4;
-          --card-glow: #fbe6cd;
-          --card-button: #c98a4c;
-          --card-button-hover: #ad7139;
+        .platform-card-soon {
+          opacity: 0.88;
         }
 
         /* Decorative background */
@@ -497,7 +225,7 @@ export default function HeroSection() {
         .card-decoration-snow {
           position: absolute;
           color: var(--card-accent);
-          opacity: 0.45;
+          opacity: 0.42;
         }
 
         .snow-one {
@@ -529,8 +257,8 @@ export default function HeroSection() {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
-          margin: 0 0 20px;
+          gap: 12px;
+          margin: 0 0 16px;
         }
 
         .platform-card-brand {
@@ -546,12 +274,12 @@ export default function HeroSection() {
           height: 46px;
           flex-shrink: 0;
           place-items: center;
-          border: 1px solid rgba(255, 255, 255, 0.9);
+          border: 1px solid rgba(255, 255, 255, 0.95);
           border-radius: 15px;
           background: var(--card-soft);
           color: var(--card-accent-dark);
           font-size: 24px;
-          box-shadow: 0 3px 9px rgba(73, 103, 132, 0.06);
+          box-shadow: 0 3px 9px rgba(73, 103, 132, 0.08);
         }
 
         .platform-card-name {
@@ -559,20 +287,43 @@ export default function HeroSection() {
         }
 
         .platform-card-name h2 {
-          color: #36546c;
-          font-size: 22px;
-          font-weight: 850;
-          letter-spacing: -0.45px;
-          line-height: 1.2;
+          margin: 0;
+          font-family: var(--font-display), cursive;
+          color: #2f4d66;
+          font-size: 21px;
+          font-weight: 400;
+          line-height: 1.15;
         }
 
         .platform-card-name > span {
           display: block;
-          margin-top: 4px;
+          margin-top: 3px;
           color: var(--card-accent-dark);
-          font-size: 12px;
-          font-weight: 850;
-          letter-spacing: 1.1px;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 1.2px;
+        }
+
+        .platform-status-pill {
+          flex-shrink: 0;
+          padding: 4px 10px;
+          border-radius: 999px;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.6px;
+          text-transform: uppercase;
+        }
+
+        .status-live {
+          background: #e6f6ee;
+          color: #22794d;
+          border: 1px solid rgba(34, 121, 77, 0.16);
+        }
+
+        .status-soon {
+          background: var(--card-soft);
+          color: var(--card-accent-dark);
+          border: 1px solid rgba(169, 109, 53, 0.18);
         }
 
         /* Username input */
@@ -580,7 +331,7 @@ export default function HeroSection() {
         .platform-card-form {
           display: flex;
           align-items: center;
-          gap: 9px;
+          gap: 10px;
         }
 
         .platform-input-wrapper {
@@ -588,11 +339,11 @@ export default function HeroSection() {
           align-items: center;
           min-width: 0;
           flex: 1;
-          height: 43px;
-          padding: 0 12px;
-          border: 1px solid #e3edf3;
-          border-radius: 12px;
-          background: rgba(247, 251, 254, 0.9);
+          height: 46px;
+          padding: 0 13px;
+          border: 1.5px solid #dce9f1;
+          border-radius: 13px;
+          background: rgba(247, 251, 254, 0.92);
           transition: border-color 180ms ease, box-shadow 180ms ease,
             background 180ms ease;
         }
@@ -606,8 +357,9 @@ export default function HeroSection() {
         .platform-input-prefix {
           margin-right: 7px;
           color: var(--card-accent);
-          font-size: 14px;
-          font-weight: 800;
+          font-size: 15px;
+          font-weight: 700;
+          user-select: none;
         }
 
         .platform-input-wrapper input {
@@ -618,30 +370,18 @@ export default function HeroSection() {
           border: 0;
           outline: 0;
           background: transparent;
-          color: #36546c;
-          font-size: 16px;
+          color: #2c4a63;
+          font-size: 14px;
           font-weight: 600;
         }
 
         .platform-input-wrapper input::placeholder {
-          color: #a0b2bd;
-          font-weight: 450;
+          color: #93a9b8;
+          font-weight: 400;
         }
 
         .platform-input-wrapper input:disabled {
           cursor: not-allowed;
-        }
-
-        .platform-card-form input,
-        .platform-input-wrapper input {
-          font-family: var(--font-display), cursive !important;
-          font-weight: 400 !important;
-        }
-
-        .platform-card-form input::placeholder,
-        .platform-input-wrapper input::placeholder {
-          font-family: var(--font-display), cursive !important;
-          font-weight: 400 !important;
         }
 
         /* Action button */
@@ -650,18 +390,18 @@ export default function HeroSection() {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          gap: 9px;
-          min-width: 105px;
-          height: 43px;
-          padding: 0 14px;
+          gap: 6px;
+          min-width: 108px;
+          height: 46px;
+          padding: 0 16px;
           border: 0;
-          border-radius: 12px;
+          border-radius: 13px;
           background: var(--card-button);
           color: #fff;
-          font-size: 11px;
-          font-weight: 800;
+          font-size: 13px;
+          font-weight: 700;
           cursor: pointer;
-          box-shadow: 0 4px 10px var(--card-glow);
+          box-shadow: 0 5px 14px var(--card-glow);
           transition: transform 180ms ease, background 180ms ease,
             box-shadow 180ms ease;
         }
@@ -669,7 +409,7 @@ export default function HeroSection() {
         .platform-card-form button:not(:disabled):hover {
           transform: translateY(-2px);
           background: var(--card-button-hover);
-          box-shadow: 0 6px 14px var(--card-glow);
+          box-shadow: 0 8px 18px var(--card-glow);
         }
 
         .platform-card-form button:not(:disabled):active {
@@ -683,13 +423,58 @@ export default function HeroSection() {
         }
 
         .platform-button-arrow {
-          font-size: 15px;
-          line-height: 1;
+          font-size: 16px;
           transition: transform 180ms ease;
         }
 
-        .platform-card-form button:hover .platform-button-arrow {
+        .platform-card-form button:not(:disabled):hover .platform-button-arrow {
           transform: translate(2px, -2px);
+        }
+
+        .platform-spinner {
+          font-size: 15px;
+          animation: spin 0.9s linear infinite;
+        }
+
+        @keyframes spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+
+        .platform-loading-status {
+          margin: 10px 0 0;
+          color: var(--card-accent-dark);
+          font-size: 12px;
+          font-weight: 600;
+        }
+
+        .platform-examples {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 6px;
+          margin-top: 12px;
+          font-size: 11px;
+          color: #6f8ca0;
+        }
+
+        .platform-example-chip {
+          padding: 4px 9px;
+          border: 1px solid #dbe7f4;
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.85);
+          color: var(--card-accent-dark);
+          font-size: 11px;
+          font-weight: 600;
+          transition: background 150ms ease, border-color 150ms ease,
+            transform 150ms ease;
+        }
+
+        .platform-example-chip:hover {
+          background: var(--card-soft);
+          border-color: var(--card-accent);
+          transform: translateY(-1px);
         }
 
         /* Bottom accent */
@@ -707,25 +492,26 @@ export default function HeroSection() {
             var(--card-accent),
             transparent
           );
-          opacity: 0.5;
+          opacity: 0.45;
         }
 
         .platform-card-error {
-          margin-top: 8px;
-          color: #c34e54;
+          margin: 10px 0 0;
+          padding: 8px 11px;
+          border-radius: 10px;
+          background: #fdf1f2;
+          border: 1px solid #f4cfd2;
+          color: #b83d44;
           font-size: 12px;
+          font-weight: 600;
           line-height: 1.4;
-          font-family: var(--font-display), cursive;
         }
-
-        /* Animation */
 
         @keyframes cardEnter {
           from {
             opacity: 0;
             transform: translateY(16px);
           }
-
           to {
             opacity: 1;
             transform: translateY(0);
@@ -747,7 +533,7 @@ export default function HeroSection() {
 
         .santa-scene {
           position: relative;
-          width: min(100%, 550px);
+          width: min(100%, 490px);
           margin: 0 auto;
           animation: santaFloat 5s ease-in-out infinite;
         }
@@ -759,44 +545,44 @@ export default function HeroSection() {
           width: 100%;
           height: auto;
           overflow: visible;
-          filter: drop-shadow(0 18px 16px rgba(64, 105, 130, 0.13));
+          filter: drop-shadow(0 18px 16px rgba(64, 105, 130, 0.14));
         }
 
         .santa-callout {
           position: absolute;
           z-index: 4;
-          top: 8%;
+          top: 4%;
           right: -2%;
-          padding: 17px 22px;
+          padding: 13px 18px;
           border: 2px solid #ffffff;
-          border-radius: 20px 20px 20px 5px;
+          border-radius: 18px 18px 18px 5px;
           background: #ffffff;
-          box-shadow: 0 12px 30px rgba(70, 116, 145, 0.15);
+          box-shadow: 0 12px 28px rgba(70, 116, 145, 0.15);
           transform: rotate(3deg);
           animation: calloutFloat 4s ease-in-out infinite;
         }
 
         .callout-small {
-          color: #e89b55;
-          font-size: 8px;
-          font-weight: 900;
-          letter-spacing: 1.5px;
+          display: block;
+          color: #e2893b;
+          font-size: 9px;
+          font-weight: 800;
+          letter-spacing: 1.4px;
         }
 
         .santa-callout p {
-          margin-top: 6px;
-          color: #34536c;
-          font-family: var(--font-display), cursive;
-          font-size: 20px;
-          line-height: 1.35;
+          margin: 4px 0 0;
+          color: #2f4f6a;
+          font-size: 16px;
+          line-height: 1.3;
         }
 
         .callout-pointer {
           position: absolute;
-          bottom: -13px;
-          left: 26px;
-          width: 23px;
-          height: 23px;
+          bottom: -11px;
+          left: 24px;
+          width: 20px;
+          height: 20px;
           border-right: 2px solid white;
           border-bottom: 2px solid white;
           background: white;
@@ -860,7 +646,6 @@ export default function HeroSection() {
           100% {
             transform: translateY(0);
           }
-
           50% {
             transform: translateY(-9px);
           }
@@ -871,7 +656,6 @@ export default function HeroSection() {
           100% {
             transform: rotate(3deg) translateY(0);
           }
-
           50% {
             transform: rotate(3deg) translateY(-6px);
           }
@@ -882,67 +666,9 @@ export default function HeroSection() {
             opacity: 0.45;
             scale: 0.8;
           }
-
           to {
             opacity: 1;
             scale: 1.15;
-          }
-        }
-
-        /* =====================================
-           SNOWFALL
-        ===================================== */
-
-        .snowfall {
-          position: absolute;
-          z-index: 5;
-          inset: -100px 0 0;
-          pointer-events: none;
-          background-repeat: repeat;
-        }
-
-        .snowfall-back {
-          opacity: 0.45;
-          background-image: radial-gradient(
-            2px 2px at 40px 60px,
-            #fff 99%,
-            transparent
-          );
-          background-size: 170px 170px;
-          animation: snowfall 18s linear infinite;
-        }
-
-        .snowfall-middle {
-          opacity: 0.7;
-          background-image: radial-gradient(
-              3px 3px at 70px 90px,
-              #fff 99%,
-              transparent
-            ),
-            radial-gradient(2px 2px at 130px 30px, #fff 99%, transparent);
-          background-size: 220px 220px, 180px 180px;
-          animation: snowfall 13s linear infinite;
-        }
-
-        .snowfall-front {
-          opacity: 0.85;
-          background-image: radial-gradient(
-              4px 4px at 50px 50px,
-              #fff 99%,
-              transparent
-            ),
-            radial-gradient(3px 3px at 150px 110px, #fff 99%, transparent);
-          background-size: 280px 280px, 240px 240px;
-          animation: snowfall 9s linear infinite;
-        }
-
-        @keyframes snowfall {
-          from {
-            background-position: 0 -100px;
-          }
-
-          to {
-            background-position: 50px 100vh;
           }
         }
 
@@ -952,40 +678,26 @@ export default function HeroSection() {
 
         @media (min-width: 768px) and (max-width: 1024px) {
           .hero-content {
-            width: calc(100% - 64px);
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 18px;
+            width: calc(100% - 56px);
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 24px;
           }
 
           .hero-intro {
-            margin-bottom: 28px;
-          }
-
-          .hero-intro h1 {
-            font-size: clamp(3.5rem, 7vw, 5rem);
+            margin-bottom: 24px;
           }
 
           .platform-card {
-            width: 100%;
-            padding: 16px;
-          }
-
-          .platform-card-form {
-            gap: 7px;
-          }
-
-          .platform-card-form button {
-            min-width: 88px;
-            padding: 0 10px;
-          }
-
-          .santa-scene {
-            width: 100%;
+            padding: 17px;
           }
 
           .santa-callout {
             right: 0;
-            padding: 12px 15px;
+            padding: 10px 14px;
+          }
+
+          .santa-callout p {
+            font-size: 14px;
           }
         }
 
@@ -994,70 +706,15 @@ export default function HeroSection() {
         ===================================== */
 
         @media (max-width: 767px) {
-          .winter-hero {
-            display: flex;
-            flex-direction: column;
-            min-height: 100svh;
-            padding: 0;
-            overflow: hidden;
-          }
-
-          .winter-sky {
-            inset: 0;
-          }
-
-          .sun-glow {
-            top: 3%;
-            left: 55%;
-            width: 250px;
-            height: 250px;
-          }
-
-          .sun {
-            top: 7%;
-            left: 72%;
-            width: 65px;
-            height: 65px;
-          }
-
-          .cloud-one {
-            top: 9%;
-            left: -5%;
-            transform: scale(0.75);
-          }
-
-          .cloud-two {
-            top: 21%;
-            left: 55%;
-            transform: scale(0.6);
-          }
-
-          .cloud-three {
-            display: none;
-          }
-
-          .mountain-layer {
-            height: 38%;
-          }
-
-          .mountain-near {
-            height: 30%;
-          }
-
-          .snow-ground {
-            bottom: -5%;
-            height: 23%;
-          }
-
           .hero-content {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 22px;
             width: 100%;
             min-height: auto;
             margin: 0;
-            padding: 55px 20px 55px;
+            padding: 40px 18px 48px;
           }
 
           .hero-left {
@@ -1067,192 +724,101 @@ export default function HeroSection() {
 
           .hero-intro {
             align-items: center;
-            gap: 6px;
-            margin: 0 0 28px;
+            gap: 8px;
+            margin: 0 0 24px;
             text-align: center;
           }
 
+          .hero-eyebrow {
+            align-self: center;
+          }
+
           .hero-intro h1 {
-            font-size: clamp(3.4rem, 14vw, 4.5rem);
-            line-height: 1.1;
+            font-size: clamp(3.2rem, 13vw, 4.3rem);
           }
 
           .hero-intro p {
-            font-size: 1.05rem;
-          }
-
-          .platform-list {
-            width: 100%;
-          }
-
-          .platform-list-heading {
-            margin-bottom: 12px;
-          }
-
-          .platform-list-cards {
-            gap: 13px;
+            font-size: 0.98rem;
           }
 
           .platform-card {
-            width: 100%;
-            padding: 17px;
+            padding: 16px;
             border-radius: 19px;
-          }
-
-          .platform-card-heading {
-            margin-bottom: 16px;
-          }
-
-          .platform-card-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 13px;
-            font-size: 21px;
-          }
-
-          .platform-card-name h2 {
-            font-size: 20px;
           }
 
           .platform-card-form {
             gap: 8px;
           }
 
-          .platform-input-wrapper {
-            height: 45px;
-            padding: 0 10px;
-          }
-
           .platform-card-form button {
-            min-width: 94px;
-            height: 45px;
-            padding: 0 10px;
-            font-size: 10px;
+            min-width: 96px;
+            padding: 0 12px;
           }
 
           .hero-right {
             width: 100%;
             height: auto;
             min-height: 0;
-            margin-top: 5px;
           }
 
           .santa-scene {
-            width: min(78%, 290px);
-            max-width: 290px;
+            width: min(76%, 270px);
           }
 
           .santa-callout {
-            top: 5%;
-            right: -4%;
-            padding: 10px 13px;
-            border-radius: 15px 15px 15px 5px;
+            top: 2%;
+            right: -6%;
+            padding: 9px 12px;
           }
 
           .santa-callout p {
-            font-size: 15px;
-          }
-
-          .callout-small {
-            font-size: 7px;
-          }
-
-          .santa-sparkles span:nth-child(1) {
-            font-size: 20px;
-          }
-
-          .santa-sparkles span:nth-child(2) {
-            font-size: 23px;
-          }
-
-          .santa-sparkles span:nth-child(3) {
-            font-size: 17px;
-          }
-
-          .santa-sparkles span:nth-child(4) {
-            font-size: 17px;
-          }
-
-          .snowfall-front {
-            opacity: 0.55;
+            font-size: 13px;
           }
         }
 
-        /* =====================================
-           VERY SMALL PHONES
-        ===================================== */
-
         @media (max-width: 380px) {
           .hero-content {
-            padding-right: 14px;
-            padding-left: 14px;
+            padding: 32px 14px 40px;
           }
 
           .platform-card {
             padding: 14px;
           }
 
-          .platform-card-name h2 {
-            font-size: 18px;
-          }
-
           .platform-card-form {
-            gap: 6px;
+            flex-direction: column;
+            align-items: stretch;
           }
 
           .platform-card-form button {
-            min-width: 82px;
-            padding: 0 8px;
-            font-size: 9px;
-          }
-
-          .platform-input-wrapper {
-            padding: 0 8px;
-          }
-
-          .platform-input-wrapper input {
-            font-size: 14px;
-          }
-
-          .santa-scene {
-            width: min(85%, 260px);
+            width: 100%;
           }
         }
 
         /* =====================================
-           SHORT DESKTOP SCREENS
+           SHORT DESKTOP SCREENS (e.g. 13" laptops)
         ===================================== */
 
         @media (min-width: 768px) and (max-height: 760px) {
           .hero-content {
-            padding-top: 25px;
-            padding-bottom: 25px;
+            padding-top: 24px;
+            padding-bottom: 28px;
           }
 
           .hero-intro {
-            margin-bottom: 18px;
+            margin-bottom: 20px;
           }
 
           .hero-intro h1 {
-            margin-top: 12px;
-            font-size: 46px;
-          }
-
-          .hero-intro > p {
-            margin-top: 9px;
-            font-size: 13px;
+            font-size: clamp(3.1rem, 5vw, 4.2rem);
           }
 
           .platform-card {
-            padding: 13px 17px;
-          }
-
-          .platform-card-form {
-            margin-top: 10px;
+            padding: 16px 18px;
           }
 
           .santa-scene {
-            max-width: 440px;
+            max-width: 400px;
           }
         }
 
@@ -1261,14 +827,13 @@ export default function HeroSection() {
         ===================================== */
 
         @media (prefers-reduced-motion: reduce) {
-          .cloud,
           .santa-scene,
           .santa-callout,
           .santa-sparkles span,
-          .snowfall,
           .platform-card,
           .platform-card-form button,
-          .platform-button-arrow {
+          .platform-button-arrow,
+          .platform-spinner {
             animation: none !important;
             transition: none !important;
           }

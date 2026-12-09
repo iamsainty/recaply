@@ -1,26 +1,58 @@
 "use client";
 
-import Link from "next/link";
+import { useState, type SyntheticEvent } from "react";
+import { useRouter } from "next/navigation";
 import { FaArrowRight } from "react-icons/fa6";
+import { FiLoader } from "react-icons/fi";
 
-export default function GithubGetYoursPanel() {
+import { usePlatformRecap } from "@/hooks/platforms/usePlatformRecap";
+import { storeGithubRecap } from "@/utils/storage/recap";
+
+interface Props {
+  viewedUsername?: string;
+}
+
+export default function GithubGetYoursPanel({ viewedUsername }: Props) {
+  const router = useRouter();
+  const [username, setUsername] = useState("");
+  const { loading, loadingStep, error, clearError, generateRecap } =
+    usePlatformRecap();
+
+  async function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (loading) return;
+
+    const recap = await generateRecap(username);
+    if (recap) {
+      await storeGithubRecap(recap);
+      router.push(`/github/recap-${recap.data.recapId}`);
+    }
+  }
+
   return (
     <section className="github-get-yours-panel">
-      <div className="gy-decoration gy-star gy-star-one">✦</div>
-      <div className="gy-decoration gy-star gy-star-two">✧</div>
-      <div className="gy-decoration gy-snow gy-snow-one">❄</div>
-      <div className="gy-decoration gy-snow gy-snow-two">❄</div>
+      <div className="gy-decoration gy-star gy-star-one" aria-hidden="true">
+        ✦
+      </div>
+      <div className="gy-decoration gy-star gy-star-two" aria-hidden="true">
+        ✧
+      </div>
+      <div className="gy-decoration gy-snow gy-snow-one" aria-hidden="true">
+        ❄
+      </div>
+      <div className="gy-decoration gy-snow gy-snow-two" aria-hidden="true">
+        ❄
+      </div>
 
-      <Link href="/">
-        <div className="gy-speech-bubble">
-          <span className="gy-speech-small">Psst... you!</span>
-          <strong>Your year deserves a</strong>
-          <strong>recap too!</strong>
-          <span className="gy-bubble-tail" />
-          <span>Click here to create your recap</span>
-          <FaArrowRight />
-        </div>
-      </Link>
+      <div className="gy-speech-bubble">
+        <span className="gy-speech-small">PSST... YOUR TURN!</span>
+        <strong className="font-display">
+          {viewedUsername
+            ? `Liked @${viewedUsername}'s recap?`
+            : "Your year deserves a recap too!"}
+        </strong>
+        <span className="gy-bubble-tail" aria-hidden="true" />
+      </div>
 
       <div className="gy-santa-wrap">
         <svg
@@ -260,16 +292,61 @@ export default function GithubGetYoursPanel() {
         </svg>
       </div>
 
-      {/* <div className="gy-cta">
-        <p className="gy-cta-caption">Ready to unwrap your year?</p>
-        <Link href="/" className="gy-cta-button">
-          Create your recap
-          <FaArrowRight />
-        </Link>
+      <div className="gy-cta">
+        <p className="gy-cta-caption">
+          Enter your GitHub username to unwrap your year in seconds:
+        </p>
+
+        <form className="gy-inline-form" onSubmit={handleSubmit}>
+          <div className="gy-input-wrap">
+            <span aria-hidden="true">@</span>
+            <input
+              type="text"
+              aria-label="Your GitHub username"
+              placeholder="your-github-username"
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
+              value={username}
+              onChange={(event) => {
+                setUsername(event.target.value);
+                if (error) clearError();
+              }}
+              disabled={loading}
+            />
+          </div>
+
+          <button type="submit" className="gy-cta-button" disabled={loading}>
+            {loading ? (
+              <>
+                <FiLoader className="gy-spinner" aria-hidden="true" />
+                <span>Wrapping...</span>
+              </>
+            ) : (
+              <>
+                <span>Create mine</span>
+                <FaArrowRight aria-hidden="true" />
+              </>
+            )}
+          </button>
+        </form>
+
+        {loading && (
+          <span className="gy-status-text" aria-live="polite">
+            {loadingStep}
+          </span>
+        )}
+
+        {error && (
+          <p className="gy-error" role="alert">
+            {error}
+          </p>
+        )}
+
         <span className="gy-cta-footnote">
-          Your story. Your moments. Your recap.
+          Free · No login required · 5 shareable cards
         </span>
-      </div> */}
+      </div>
     </section>
   );
 }

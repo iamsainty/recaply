@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import GithubRecap from "@/components/recap/github/GithubRecap";
+import RecapStateView from "@/components/recap/github/RecapStateView";
 import { getGithubRecap } from "@/utils/storage/recap";
 
 import type { GithubRecapResponse } from "@/types/github";
@@ -30,10 +31,10 @@ export default function GithubRecapPageClient({ recapId }: Props) {
         if (isMounted) {
           setRecap(fetchedRecap);
         }
-      } catch (error) {
+      } catch (err) {
         if (isMounted) {
           setError(
-            error instanceof Error ? error.message : "Unable to load recap."
+            err instanceof Error ? err.message : "Unable to load recap."
           );
         }
       } finally {
@@ -51,15 +52,18 @@ export default function GithubRecapPageClient({ recapId }: Props) {
   }, [recapId]);
 
   if (loading) {
-    return <div className="recap-loading">Loading your recap...</div>;
+    return (
+      <RecapStateView mode="loading" message="Loading your GitHub recap..." />
+    );
   }
 
   if (error || !recap) {
     return (
-      <div className="recap-loading">
-        <h2>Recap not found</h2>
-        <p>{error || "We couldn't find this recap."}</p>
-      </div>
+      <RecapStateView
+        mode="error"
+        title="Recap not found"
+        message={error || "We couldn't find this recap."}
+      />
     );
   }
 

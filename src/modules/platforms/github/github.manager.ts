@@ -147,7 +147,7 @@ export async function getDetails(
           : 0,
     }))
     .sort((a, b) => b.bytes - a.bytes)
-    .slice(0, 3);
+    .slice(0, 5);
 
   // Top three repositories by yearly commits
   const topRepositories =

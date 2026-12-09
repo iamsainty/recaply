@@ -1,6 +1,12 @@
 export default function SantaIllustration() {
   return (
     <div className="santa-scene">
+      <div className="santa-callout" aria-hidden="true">
+        <span className="callout-small">NO LOGIN NEEDED</span>
+        <p className="font-display">5 shareable cards in 5s!</p>
+        <span className="callout-pointer" />
+      </div>
+
       <div className="santa-sparkles" aria-hidden="true">
         <span>✦</span>
         <span>✧</span>

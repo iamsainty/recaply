@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import CreatorCredit from "@/components/CreatorCredit";
 
 const GTM_ID = "GTM-NNFX4D9F";
 const GA_TAG_ID = "GTM-W7T2Q9TR";
@@ -16,6 +15,12 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+export const viewport: Viewport = {
+  themeColor: "#91d0ed",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://recap-ly.vercel.app"),
@@ -98,29 +103,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <Script
-          id="google-tag-manager"
+          id="gtm-primary"
           strategy="afterInteractive"
           src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
         />
 
         <Script
-          id="google-tag-manager"
+          id="gtm-secondary"
           strategy="afterInteractive"
           src={`https://www.googletagmanager.com/gtm.js?id=${GA_TAG_ID}`}
         />
-
-        <Script
-          async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-W7T2Q9TR"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-          window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-              `}
-        </Script>
       </head>
 
       <body className="min-h-full flex flex-col">
@@ -130,7 +122,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
-            title="Google Tag Manager"
+            title="Google Tag Manager Primary"
           />
         </noscript>
 
@@ -140,13 +132,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
-            title="Google Tag Manager"
+            title="Google Tag Manager Secondary"
           />
         </noscript>
 
         {children}
-
-        <CreatorCredit />
       </body>
     </html>
   );

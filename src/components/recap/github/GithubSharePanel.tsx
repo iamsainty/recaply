@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toPng } from "html-to-image";
 import { jsPDF } from "jspdf";
 
@@ -10,31 +10,65 @@ import {
   FiDownload,
   FiFileText,
   FiImage,
+  FiLayers,
   FiShare2,
   FiExternalLink,
 } from "react-icons/fi";
-
 import { FaLinkedinIn, FaWhatsapp, FaXTwitter } from "react-icons/fa6";
+
+import type { GithubRecapData } from "@/types/github";
+import { getDeveloperArchetype } from "./cards/FinaleCard";
 
 interface Props {
   recapId: string;
+  data: GithubRecapData;
+  activeCardIndex: number;
 }
 
-type DownloadType = "png" | "pdf" | null;
+type DownloadType = "single" | "png" | "pdf" | null;
 
-export default function GithubSharePanel({ recapId }: Props) {
+export default function GithubSharePanel({
+  recapId,
+  data,
+  activeCardIndex,
+}: Props) {
   const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState<DownloadType>(null);
+  const [progressText, setProgressText] = useState<string>("");
+  const [statusMessage, setStatusMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+  const [recapUrl, setRecapUrl] = useState("");
 
-  const recapUrl =
-    typeof window !== "undefined"
-      ? `${window.location.origin}/github/recap-${recapId}/view`
-      : "";
+  useEffect(() => {
+    setRecapUrl(`${window.location.origin}/github/recap-${recapId}/view`);
+  }, [recapId]);
 
-  const shareText =
-    "Here's my GitHub year in review! Take a look at my coding journey with Recaply.";
+  const year = data.year ?? new Date().getFullYear();
+  const topLang = data.languages[0]?.name;
+  const archetype = getDeveloperArchetype(data);
 
-  const getShareMessage = () => `${shareText}\n\n${recapUrl}`;
+  const shareText = [
+    `My ${year} GitHub Recap on Recaply ${archetype.emoji}`,
+    `• ${data.activity.totalContributions.toLocaleString("en-US")} contributions across ${data.activity.activeDays} days`,
+    `• ${data.activity.longestStreak}-day longest streak`,
+    topLang ? `• Top language: ${topLang}` : null,
+    "",
+    "See yours:",
+  ]
+    .filter((line) => line !== null)
+    .join("\n");
+
+  const getShareMessage = () =>
+    recapUrl ? `${shareText} ${recapUrl}` : shareText;
+
+  function showToast(type: "success" | "error", text: string) {
+    setStatusMessage({ type, text });
+    window.setTimeout(() => {
+      setStatusMessage((current) => (current?.text === text ? null : current));
+    }, 3500);
+  }
 
   function delay(ms: number) {
     return new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -85,7 +119,6 @@ export default function GithubSharePanel({ recapId }: Props) {
     return toPng(card, {
       pixelRatio: 2,
       cacheBust: true,
-      backgroundColor: "#ffffff",
       width,
       height,
       canvasWidth: width * 2,
@@ -109,12 +142,14 @@ export default function GithubSharePanel({ recapId }: Props) {
   }
 
   async function copyLink() {
-    const message = getShareMessage();
+    const urlToCopy = recapUrl || window.location.href;
+    const message = `${shareText} ${urlToCopy}`;
 
     try {
       await navigator.clipboard.writeText(message);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      showToast("success", "Share text & link copied!");
+      window.setTimeout(() => setCopied(false), 2200);
     } catch {
       window.prompt("Copy your recap message:", message);
     }
@@ -124,12 +159,12 @@ export default function GithubSharePanel({ recapId }: Props) {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "My GitHub Year in Review",
+          title: `${data.profile.username}'s ${year} GitHub Recap`,
           text: shareText,
-          url: recapUrl,
+          url: recapUrl || window.location.href,
         });
       } catch {
-        // User cancelled sharing.
+        // User cancelled native share sheet.
       }
     } else {
       await copyLink();
@@ -140,12 +175,41 @@ export default function GithubSharePanel({ recapId }: Props) {
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
-  async function downloadPNG() {
+  async function downloadCurrentCardPNG() {
     try {
-      setDownloading("png");
+      setDownloading("single");
+      setStatusMessage(null);
+      setProgressText(`Exporting card 0${activeCardIndex + 1}...`);
 
       await waitForAssets();
+      const cards = getExportCards();
+      const target = cards[activeCardIndex] ?? cards[0];
 
+      if (!target) {
+        throw new Error("Export card not found.");
+      }
+
+      const dataUrl = await captureCard(target);
+      downloadDataUrl(
+        dataUrl,
+        `recaply-${data.profile.username}-card-${activeCardIndex + 1}.png`
+      );
+      showToast("success", `Card 0${activeCardIndex + 1} saved as PNG!`);
+    } catch (error) {
+      console.error("Single PNG export failed:", error);
+      showToast("error", "Couldn't export this card. Please try again.");
+    } finally {
+      setDownloading(null);
+      setProgressText("");
+    }
+  }
+
+  async function downloadAllPNGs() {
+    try {
+      setDownloading("png");
+      setStatusMessage(null);
+
+      await waitForAssets();
       const cards = getExportCards();
 
       if (cards.length !== 5) {
@@ -153,29 +217,35 @@ export default function GithubSharePanel({ recapId }: Props) {
       }
 
       for (let index = 0; index < cards.length; index++) {
+        setProgressText(`Exporting ${index + 1} of 5...`);
         const dataUrl = await captureCard(cards[index]);
-
         downloadDataUrl(
           dataUrl,
-          `recaply-github-${recapId}-card-${index + 1}.png`
+          `recaply-${data.profile.username}-card-${index + 1}.png`
         );
-
-        await delay(350);
+        await delay(400);
       }
+
+      showToast("success", "All 5 recap cards downloaded!");
     } catch (error) {
       console.error("PNG export failed:", error);
-      alert("Couldn't download all recap images. Please try again.");
+      showToast(
+        "error",
+        "Couldn't download all images. Try saving one card at a time."
+      );
     } finally {
       setDownloading(null);
+      setProgressText("");
     }
   }
 
   async function downloadPDF() {
     try {
       setDownloading("pdf");
+      setStatusMessage(null);
+      setProgressText("Building 5-page PDF...");
 
       await waitForAssets();
-
       const cards = getExportCards();
 
       if (cards.length !== 5) {
@@ -198,15 +268,8 @@ export default function GithubSharePanel({ recapId }: Props) {
       });
 
       for (let index = 0; index < cards.length; index++) {
+        setProgressText(`Rendering page ${index + 1} of 5...`);
         const card = cards[index];
-
-        if (
-          card.offsetWidth !== pageWidth ||
-          card.offsetHeight !== pageHeight
-        ) {
-          throw new Error("All export cards must have the same dimensions.");
-        }
-
         const dataUrl = await captureCard(card);
 
         if (index > 0) {
@@ -225,51 +288,57 @@ export default function GithubSharePanel({ recapId }: Props) {
         );
       }
 
-      pdf.save(`recaply-github-${recapId}.pdf`);
+      pdf.save(`recaply-${data.profile.username}-${year}.pdf`);
+      showToast("success", "5-page PDF downloaded! Great for LinkedIn.");
     } catch (error) {
       console.error("PDF export failed:", error);
-      alert("Couldn't download the PDF. Please try again.");
+      showToast("error", "Couldn't build the PDF. Please try again.");
     } finally {
       setDownloading(null);
-    }
-  }
-
-  async function shareOnLinkedIn() {
-    try {
-      openShare(
-        `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
-          recapUrl
-        )}`
-      );
-
-    } catch {
-      openShare(
-        `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
-          recapUrl
-        )}`
-      );
+      setProgressText("");
     }
   }
 
   return (
     <section className="github-share-panel">
-      <h2>A year worth sharing.</h2>
+      <h2 className="font-display">A year worth sharing.</h2>
 
       <div className="share-section">
         <span className="share-section-label">YOUR RECAP LINK</span>
 
-        <button type="button" className="share-copy-button" onClick={copyLink}>
-          {copied ? <FiCheck /> : <FiCopy />}
-          {copied ? "Link copied!" : "Copy recap link"}
-        </button>
+        <div className="share-link-actions">
+          <button
+            type="button"
+            className="share-copy-button"
+            onClick={copyLink}
+          >
+            {copied ? <FiCheck /> : <FiCopy />}
+            {copied ? "Copied to clipboard!" : "Copy post & link"}
+          </button>
+
+          {recapUrl && (
+            <a
+              href={recapUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="share-preview-link"
+              title="Open public view"
+              aria-label="Open public recap view"
+            >
+              <FiExternalLink />
+            </a>
+          )}
+        </div>
       </div>
 
       <div className="share-export-section">
+        <span className="share-section-label">EXPORT FOR SOCIALS</span>
+
         <div className="share-download-actions">
           <button
             type="button"
             className="share-download-button"
-            onClick={downloadPNG}
+            onClick={downloadCurrentCardPNG}
             disabled={downloading !== null}
           >
             <span className="download-icon">
@@ -278,11 +347,31 @@ export default function GithubSharePanel({ recapId }: Props) {
 
             <span className="download-copy">
               <strong>
-                {downloading === "png"
-                  ? "Preparing images..."
-                  : "Download PNGs"}
+                {downloading === "single"
+                  ? progressText
+                  : `Save Card 0${activeCardIndex + 1} (PNG)`}
               </strong>
-              <small>All 5 recap cards as images</small>
+              <small>Quick single image for X / Twitter</small>
+            </span>
+
+            <FiDownload className="download-arrow" />
+          </button>
+
+          <button
+            type="button"
+            className="share-download-button"
+            onClick={downloadAllPNGs}
+            disabled={downloading !== null}
+          >
+            <span className="download-icon">
+              <FiLayers />
+            </span>
+
+            <span className="download-copy">
+              <strong>
+                {downloading === "png" ? progressText : "Download all 5 PNGs"}
+              </strong>
+              <small>Every card as a crisp high-res image</small>
             </span>
 
             <FiDownload className="download-arrow" />
@@ -300,9 +389,9 @@ export default function GithubSharePanel({ recapId }: Props) {
 
             <span className="download-copy">
               <strong>
-                {downloading === "pdf" ? "Preparing PDF..." : "Download PDF"}
+                {downloading === "pdf" ? progressText : "Download 5-page PDF"}
               </strong>
-              <small>All 5 cards in a 5-page document</small>
+              <small>Ideal for LinkedIn document carousels</small>
             </span>
 
             <FiDownload className="download-arrow" />
@@ -310,7 +399,21 @@ export default function GithubSharePanel({ recapId }: Props) {
         </div>
       </div>
 
+      {statusMessage && (
+        <div
+          className={`share-toast ${
+            statusMessage.type === "error" ? "is-error" : "is-success"
+          }`}
+          role="status"
+          aria-live="polite"
+        >
+          {statusMessage.text}
+        </div>
+      )}
+
       <div className="share-social-section">
+        <span className="share-section-label">POST DIRECTLY</span>
+
         <div className="share-socials">
           <button
             type="button"
@@ -331,7 +434,13 @@ export default function GithubSharePanel({ recapId }: Props) {
           <button
             type="button"
             className="social-button social-linkedin"
-            onClick={shareOnLinkedIn}
+            onClick={() =>
+              openShare(
+                `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+                  recapUrl
+                )}`
+              )
+            }
             aria-label="Share on LinkedIn"
             title="Share on LinkedIn"
           >
@@ -342,12 +451,9 @@ export default function GithubSharePanel({ recapId }: Props) {
             type="button"
             className="social-button social-whatsapp"
             onClick={() => {
-              const message = getShareMessage();
-
               const params = new URLSearchParams({
-                text: message,
+                text: getShareMessage(),
               });
-
               openShare(`https://api.whatsapp.com/send?${params.toString()}`);
             }}
             aria-label="Share on WhatsApp"
@@ -355,25 +461,16 @@ export default function GithubSharePanel({ recapId }: Props) {
           >
             <FaWhatsapp />
           </button>
+
+          <button
+            type="button"
+            className="share-native-button"
+            onClick={nativeShare}
+          >
+            <FiShare2 />
+            <span>Share</span>
+          </button>
         </div>
-      </div>
-
-      <button
-        type="button"
-        className="share-native-button"
-        onClick={nativeShare}
-      >
-        <FiShare2 />
-        Share recap
-      </button>
-
-      <div className="share-panel-note">
-        <FiExternalLink />
-        <span>Your recap has its own shareable link.</span>
-      </div>
-
-      <div className="share-panel-bottom-decoration" aria-hidden="true">
-        ❄　✳　❄
       </div>
     </section>
   );
