@@ -255,7 +255,6 @@ input:focus-visible {
 /* Desktop only */
 @media (min-width: 701px) {
   .desktop-footer {
-    position: fixed;
     bottom: 50px;
     left: 0;
     width: 100%;
@@ -268,7 +267,6 @@ input:focus-visible {
 /* Mobile: normal document flow */
 @media (max-width: 700px) {
   .desktop-footer {
-    position: static;
     width: 100%;
     display: flex;
     justify-content: center;
